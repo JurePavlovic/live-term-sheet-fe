@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Term Sheet Collaboration Prototype</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./styles.css" />
+    </head>
+    <body>
+        <main class="app-shell">
+            <section class="hero">
+                <h1>Term Sheet Collaboration Prototype</h1>
+                <p>
+                    Two live editor panels. Edit one side and watch the other update in realtime.
+                    Full technical details are logged in browser console.
+                </p>
+            </section>
+
+            <section class="panel config-panel">
+                <h2>Shared Config</h2>
+                <div class="grid two">
+                    <label>
+                        App Base URL
+                        <input id="appBaseUrl" placeholder="http://127.0.0.1:8000/level-app" />
+                    </label>
+                    <label>
+                        Supabase URL
+                        <input id="supabaseUrl" placeholder="http://127.0.0.1:54321" />
+                    </label>
+                    <label>
+                        Supabase Anon Key
+                        <input id="supabaseAnonKey" placeholder="eyJhbGciOi..." />
+                    </label>
+                    <label>
+                        Case ID
+                        <input id="caseId" placeholder="case uuid" />
+                    </label>
+                    <label>
+                        Term Sheet ID
+                        <input id="termSheetId" placeholder="auto-filled from active-draft" />
+                    </label>
+                </div>
+
+                <div class="actions">
+                    <button id="saveConfigBtn">Save Config</button>
+                    <button id="loadBothBtn" class="outline">Load Both Drafts</button>
+                    <button id="connectBothBtn" class="outline">Connect Both Realtime</button>
+                    <button id="runRaceBtn" class="ghost">Run Conflict Race</button>
+                    <span id="globalStatus" class="status">Ready</span>
+                </div>
+            </section>
+
+            <section class="editors-grid">
+                <article class="panel editor" data-actor="A">
+                    <header class="editor-header">
+                        <h2>Client A</h2>
+                        <div class="status-row">
+                            <span id="statusA" class="status">Disconnected</span>
+                            <span id="realtimeA" class="status warn">Realtime Off</span>
+                        </div>
+                    </header>
+
+                    <label>
+                        Token A
+                        <input id="tokenA" placeholder="raw JWT token" />
+                    </label>
+
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <span>Revision</span>
+                            <strong id="revisionA">-</strong>
+                        </div>
+                        <div class="summary-card">
+                            <span>Status</span>
+                            <strong id="draftStatusA">-</strong>
+                        </div>
+                        <div class="summary-card">
+                            <span>Presence</span>
+                            <strong id="presenceA">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="loadA">Load Draft</button>
+                        <button id="connectA" class="outline">Connect</button>
+                        <button id="disconnectA" class="ghost">Disconnect</button>
+                        <button id="saveA">Save</button>
+                        <button id="readyA" class="outline">Mark Ready</button>
+                        <button id="reopenA" class="ghost">Reopen Draft</button>
+                    </div>
+
+                    <div class="sub-panel">
+                        <h3>Parties</h3>
+                        <div class="grid two">
+                            <label>
+                                Claimant Name
+                                <input id="claimantNameA" />
+                            </label>
+                            <label>
+                                Claimant Entity
+                                <select id="claimantEntityTypeA">
+                                    <option value="individual">individual</option>
+                                    <option value="company">company</option>
+                                </select>
+                            </label>
+                            <label class="full-width">
+                                Claimant Address
+                                <input id="claimantAddressA" />
+                            </label>
+                            <label>
+                                Respondent Name
+                                <input id="respondentNameA" />
+                            </label>
+                            <label>
+                                Respondent Entity
+                                <select id="respondentEntityTypeA">
+                                    <option value="individual">individual</option>
+                                    <option value="company">company</option>
+                                </select>
+                            </label>
+                            <label class="full-width">
+                                Respondent Address
+                                <input id="respondentAddressA" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sub-panel">
+                        <h3>Payments</h3>
+                        <div class="grid two">
+                            <label>
+                                Lump Sum Amount
+                                <input id="lumpSumAmountA" placeholder="50000.00" />
+                            </label>
+                            <label>
+                                Lump Sum Date
+                                <input id="lumpSumDateA" type="date" />
+                            </label>
+                            <label class="checkbox-row full-width">
+                                <input id="installmentPaymentsA" type="checkbox" />
+                                Installment payments enabled
+                            </label>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel editor" data-actor="B">
+                    <header class="editor-header">
+                        <h2>Client B</h2>
+                        <div class="status-row">
+                            <span id="statusB" class="status">Disconnected</span>
+                            <span id="realtimeB" class="status warn">Realtime Off</span>
+                        </div>
+                    </header>
+
+                    <label>
+                        Token B
+                        <input id="tokenB" placeholder="raw JWT token" />
+                    </label>
+
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <span>Revision</span>
+                            <strong id="revisionB">-</strong>
+                        </div>
+                        <div class="summary-card">
+                            <span>Status</span>
+                            <strong id="draftStatusB">-</strong>
+                        </div>
+                        <div class="summary-card">
+                            <span>Presence</span>
+                            <strong id="presenceB">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="loadB">Load Draft</button>
+                        <button id="connectB" class="outline">Connect</button>
+                        <button id="disconnectB" class="ghost">Disconnect</button>
+                        <button id="saveB">Save</button>
+                        <button id="readyB" class="outline">Mark Ready</button>
+                        <button id="reopenB" class="ghost">Reopen Draft</button>
+                    </div>
+
+                    <div class="sub-panel">
+                        <h3>Parties</h3>
+                        <div class="grid two">
+                            <label>
+                                Claimant Name
+                                <input id="claimantNameB" />
+                            </label>
+                            <label>
+                                Claimant Entity
+                                <select id="claimantEntityTypeB">
+                                    <option value="individual">individual</option>
+                                    <option value="company">company</option>
+                                </select>
+                            </label>
+                            <label class="full-width">
+                                Claimant Address
+                                <input id="claimantAddressB" />
+                            </label>
+                            <label>
+                                Respondent Name
+                                <input id="respondentNameB" />
+                            </label>
+                            <label>
+                                Respondent Entity
+                                <select id="respondentEntityTypeB">
+                                    <option value="individual">individual</option>
+                                    <option value="company">company</option>
+                                </select>
+                            </label>
+                            <label class="full-width">
+                                Respondent Address
+                                <input id="respondentAddressB" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sub-panel">
+                        <h3>Payments</h3>
+                        <div class="grid two">
+                            <label>
+                                Lump Sum Amount
+                                <input id="lumpSumAmountB" placeholder="50000.00" />
+                            </label>
+                            <label>
+                                Lump Sum Date
+                                <input id="lumpSumDateB" type="date" />
+                            </label>
+                            <label class="checkbox-row full-width">
+                                <input id="installmentPaymentsB" type="checkbox" />
+                                Installment payments enabled
+                            </label>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <script src="./env.local.js"></script>
+        <script type="module" src="./app.js"></script>
+    </body>
+</html>
